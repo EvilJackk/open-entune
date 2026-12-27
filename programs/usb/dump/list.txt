@@ -1,0 +1,268 @@
+# What dump copies, in this order. The smallest and most valuable things come first.
+# src/dump.c explains the format.
+
+# phys: memory by address. Each range was in use by one of the unit's own programs when we looked at
+# a running unit. dump itself refuses everything outside the memory chips.
+
+# What the screen shows before our first message: the framebuffers of the screen program
+box screen1
+phys b0000000 300000
+phys b11c0000 600000
+phys b26a0000 177000
+phys b2820000 177000
+phys b3fc0000 800000
+end
+start
+
+# Shared memory of the unit's programs, by name
+box shm
+shm /ARTMSG_MSGAREA
+shm /dev/shmem/VBT_FIFO_IN
+shm /dev/shmem/VBT_FIFO_OUT
+shm /tmp/shm_audio_write_data
+shm /tmp/shm_avp_media
+shm /tmp/shm_avp_medialst
+shm /tmp/shm_avp_playerlst
+shm /tmp/shm_avp_stack_cb
+shm /tmp/shm_eds_regist_table
+shm /tmp/shm_map_fldlst
+shm /tmp/shm_map_getmsg
+shm /tmp/shm_map_insinfo
+shm /tmp/shm_map_msglst
+shm /tmp/shm_map_pushmsg
+shm /tmp/shm_map_serviceapi
+shm /tmp/shm_map_stackcb
+shm /tmp/shm_sysmgr_local_devinfo
+shm ACUA_LOG_ShareMem
+shm AREANAME_SERIAL_HANDLE
+shm AUDIO_ADDR_AREANAME
+shm BTPM_COM_MAIL_APL_SHAREMEM_NAME
+shm BTPM_COM_MAIL_SHAREMEM_NAME
+shm BTPM_COM_PB_APL_ALLHISTLIST
+shm BTPM_COM_PB_APL_DELLIST
+shm BTPM_COM_PB_APL_FAVLIST
+shm BTPM_COM_PB_APL_LUCET
+shm BTPM_COM_PB_APL_PBDETAIL
+shm BTPM_COM_PB_APL_PBIMAGEPATH
+shm BTPM_COM_PB_APL_PBLIST
+shm BTPM_COM_PB_APL_PBLISTWORK
+shm BTPM_COM_PB_APL_PBREGDATA
+shm BTPM_COM_PB_APL_PBSEARCHPARAM
+shm BTPM_COM_PH_SHAREMEM_NAME
+shm BTPM_COM_SHAREMEM_NAME
+shm BTPM_COM_SIRI_SHAREMEM_NAME
+shm BTPRIM_SHDATA
+shm BT_CON_SHARE_DATA_NAME
+shm BT_HFP_SHARE_DATA_NAME
+shm BackupMng_Share_Name_Mng
+shm CAN_PHASE4_SHARE_MEMORY
+shm CAPACITIVESW_SHARE_MEMORY
+shm CAPACITIVETP_SHARE_MEMORY
+shm CDB_SM_ART1
+shm CDB_SM_ART2
+shm CDB_SM_LC_LST1
+shm CDB_SM_LT_LST1
+shm CDB_SM_LT_LST2
+shm CDB_SM_R_LST1
+shm CDB_SM_R_LST2
+shm CDB_SM_R_LST3
+shm CDB_SM_R_LST4
+shm CD_M_STATUS_DATA_INFORMATION
+shm CLOCK_GPS_DATA
+shm CORALMSGRCVR_ANOTHER_DATABUFF
+shm CORALMSGRCVR_APL_DATABUFF
+shm CORALMSGRCVR_SHARE_DATABUFF
+shm DATASERVICE_APL_SHM
+shm DATASERVICE_AVAILABLE_SHM
+shm DATASERVICE_INFO_SHM
+shm DIAGCODE_DLL_FIRST_LOAD_BUF
+shm DIAGCODE_MEM_EXT_BUF
+shm DIAGCODE_MNG_WORK_BUF
+shm DIAGCODE_PUT_START_FLG_BUF
+shm DIAGCODE_REF_ROM_BUF
+shm DREC_SHARE_MEM_NAME
+shm DS_APL_SHM_VOICE
+shm DiagResetFlg
+shm Diag_SharedMemory
+shm ECNR_Config_ParamCase_ShareMem
+shm ECNR_EnableInfo_ShareMem
+shm ECNR_MicoutGainInfo_ShareMem
+shm ECNR_MicoutMuteInfo_ShareMem
+shm ECNR_SupportedInfo_ShareMem
+shm ENT_SHDATA
+shm ENT_SHDATA_APPINFO
+shm ENT_SHDATA_AUDIO
+shm ENT_SHDATA_HDEVINFO
+shm ENT_SHDATA_MISC
+shm ENT_SHDATA_SKB
+shm ENT_SHDATA_UPDATEINFO
+shm ENVINFO_SHARE_MEMORY
+shm FlsMng_ShareMemName_BufData
+shm FlsMng_ShareMemName_BufInf
+shm FlsMng_ShareMemName_Drv
+shm FlsMng_ShareMemName_Thread
+shm GGX_SHARED
+shm GINI_GPSINT
+shm GPF_NAV_SHM_DWR_NAME
+shm GPF_NAV_SHM_TPEG_NAME
+shm GSYS_AUDIO_MEM
+shm GSYS_SHARE_MEM
+shm ICR_DISPATCH_RCVTBL_AREANAME
+shm ICR_DISPATCH_SNDTBL_AREANAME
+shm IPOD_SHARE_MEMORY
+shm IPOD_VR_SHARE_MEMORY
+shm LAN_SHARE_MEMORY
+shm LD_SHAREMEM_NAME_REQFILE
+shm MCSUB_AREANAME_RMCTRL
+shm MCSUB_AREANAME_UART_HANDLE
+shm MM21MSGLOG_ENABLE_FLAG
+shm MM21_EVENT_TABLE
+shm MM21_SEMAPHORE_TABLE
+shm NAVI_SHARE_DATA
+shm NAVI_SHM_MNAME_1STSNS
+shm NAVI_SHM_MNAME_DOPPLER
+shm NAVI_SHM_MNAME_ENT_DEST
+shm NAVI_SHM_MNAME_EXT_INFO
+shm NAVI_SHM_MNAME_TPEG
+shm NAVI_SHM_MNAME_VR1
+shm NAVI_SHM_MNAME_VR2
+shm NAVI_SHM_MNAME_WEBSEARCH
+shm NetworkService_ShareMemory
+shm OSM_SHAREMEM_CHECKSUM
+shm PW_RESETSTATUS
+shm RADIOAGENT_SHAREMEM
+shm RADIO_MIDDLE_SHAREMEM_NAME
+shm RAMDRV_DRIVEINFO_AREA
+shm RESMGR_SHARE_DATA_INFO
+shm RESMGR_SHARE_ERROR_INFO
+shm RESMGR_SHARE_PIDDOM_INFO
+shm RESMGR_SHARE_PROCESS_INFO
+shm RESMGR_SHARE_WDC_STATUS
+shm RESMGR_SHARE_WDT_INIT
+shm SCAC_API
+shm SCAC_SHM
+shm SCAC_SerialNo
+shm SCAC_ShareMem
+shm SD_DATA_SHAREMEM
+shm SD_INFO_SHAREMEM
+shm SENSOR_SHARE_MEMORY
+shm SMGR_SM_CMN_LST
+shm SOUNDAGENT_THREADNUM_SHAREMEM
+shm SSEDebug_InputBuff_ShareMem
+shm SSEDebug_Mutex_ShareMem
+shm SSEDebug_OutputBuff_ShareMem
+shm SSEDebug_RetPno_ShareMem
+shm STATEMGR_SHARE_DOMSTAEINFO
+shm SUR_info_tbl
+shm SW_MANAGER_CALIB_STAT_SHM
+shm SW_MANAGER_SHARE_MEMORY
+shm SYS_CMDBUFF_HANDLE
+shm SdsDrv_ShareMemName_IF
+shm Sram_ShareMemName_Setup
+shm StrMgr_ShareMemName_IF
+shm System_Interlocked
+shm System_Mutex
+shm TAGGING_CD_MEM
+shm TAGGING_MEM_DATAINFO
+shm TAGGING_MEM_QUEUEINFO
+shm TIMER_GPS_DATA
+shm TIMESTAMP_DATA
+shm TTBL
+shm UIEPMNG_STATE_SHARED
+shm USBCtl_ShareMemNotTbl_IF
+shm USERTIME_DATA
+shm VEHICLE_SHARE_MEMORY
+shm VG_KIND00_ShareMem_FileIF
+shm VG_KIND00_ShareMem_RegIF
+shm VG_KIND01_ShareMem_FileIF
+shm VG_KIND01_ShareMem_RegIF
+shm VG_KIND02_ShareMem_FileIF
+shm VG_KIND02_ShareMem_RegIF
+shm VG_ShareMem_TTS_Language
+shm VIDEODECORD_PARAM_SHAREMEM_BUF
+shm VI_API_DEVICE_ShMemRegIF
+shm VRM_SHAREDMEM_MUSIC
+shm VR_HFD_PB_DATAIL_SHARE_MEM
+shm VR_HFD_PB_DATAIL_WORK_SHARE_MEM
+shm VR_HFD_SEND_DATA_SHARE_MEM
+shm VR_SHM_DATA
+shm VoiceTrfRegIDShareMem
+shm Vup_MediaPathMem
+shm Vup_ShareMem
+shm XM_MIDDLE_SHAREMEM
+shm sem_name_map_stack_cb
+shm shm_name_countcontacts
+shm shm_name_deleteinfo
+shm shm_name_device_hashlist
+shm shm_name_edit
+shm shm_name_edit_search
+shm shm_name_imagelist
+shm shm_name_map_report_stack_cb
+shm shm_name_map_stack_cb
+shm shm_name_pbap_stack_cb
+shm shm_name_trans
+shm shm_name_uts_lucet
+shm shm_name_viewidlist
+shm sm_iteminfo_full1
+shm sm_iteminfo_full2
+shm sm_list_dst
+shm sm_list_iteminfo1
+shm sm_list_iteminfo2
+shm sm_name_list1
+shm sm_name_list2
+shm sm_pmode_iteminfo1
+shm sm_pmode_iteminfo2
+shm sm_speech_input_album
+shm sm_speech_input_artist
+shm sm_speech_input_composer
+shm sm_speech_input_genre
+shm sm_speech_input_title
+shm sm_top_metadata
+shm sm_usbphoto_list
+end
+
+# Fixed memory areas: navigation, log and recorder, settings, exchange with the sound processor
+box ram
+phys 8a000000 3c7000
+phys 8a400000 1000
+phys 8a480000 a80000
+phys 8b000000 1000
+phys 8b200000 8000
+phys 8b300000 48000
+phys 9ed00000 e20000
+phys 9fb24000 8000
+phys 9fb30000 ba000
+phys 9fdfe000 1000
+phys 9fe1d000 1000
+phys 9fe20000 172000
+phys 9ffaa000 d000
+phys 9ffba000 1000
+phys b17c0000 2800000
+phys ba300000 b4000
+phys bb300000 8000
+phys be200000 48000
+end
+
+# Memory disks /tmp, /var and /fs/tmpfs. They are gone when the unit loses power.
+dev tmp /dev/ram0 86016 0 99 5
+dev var /dev/RAMDISK2 4096 0 99 5
+dev tmpfs /dev/hd0 180224 0 99 5
+
+# Internal storage, 235 parts of 16 MB: settings, error logs, apps, a partition that is never
+# mounted, system, voice files, music database
+dev disk /dev/sd0 7684096 46 47 40
+dev disk /dev/sd0 7684096 200 234 50
+dev disk /dev/sd0 7684096 185 199 10
+dev disk /dev/sd0 7684096 36 45 60
+dev disk /dev/sd0 7684096 0 35 65
+dev disk /dev/sd0 7684096 152 184 45
+dev disk /dev/sd0 7684096 48 151 75
+again disk /dev/sd0 7684096
+box screen2
+phys b0000000 300000
+phys b11c0000 600000
+phys b26a0000 177000
+phys b2820000 177000
+phys b3fc0000 800000
+end
+check

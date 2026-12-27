@@ -1,0 +1,24 @@
+# These checks need no files of the unit. The other tests need the unit's own files and run on the
+# PC of whoever has them, see docs/setup.md.
+name: checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # check_private.py reads the whole history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: App compiler
+        run: python app/test_ujbc.py
+      - name: Links and pictures
+        run: python tools/check_links.py
+      - name: Private data and files that do not belong here
+        run: python tools/check_private.py

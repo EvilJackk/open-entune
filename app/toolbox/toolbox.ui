@@ -1,0 +1,852 @@
+app "Toolbox"
+# The app for the programs on the USB drive. The app itself cannot start a program: it sends a
+# request, programs/src/toolbox.c does the job and keeps a status in memory, and the app reads that.
+#
+# All texts are here at the top, and the colors come after them. A line has room for about 55 normal
+# letters, 70 small ones and 42 large ones. \n starts a new line. For another icon on the Apps page
+# put a picture icon.png into this folder, see emulator/make_app.py.
+
+var app_name string = "Toolbox"
+
+# The tools: name, the small line below it, and what the app says before it starts
+var copy_name string = "Full copy"
+var copy_line string = "The whole unit on the drive"
+var copy_ask string = "Copies the whole unit to the USB drive. This takes about 20 minutes and needs 5 GB of free space. Stay parked and keep the truck on.\n\nAfter about a minute the unit shows a message: press OK. You can stop at any time and go on later.\n\nThe copy has private data in it, such as contacts and places."
+var health_name string = "Health check"
+var health_line string = "Storage, memory, programs"
+var files_name string = "Check files"
+var files_line string = "Compares the system files"
+var picture_name string = "Screenshot"
+var picture_line string = "A picture of any page"
+var picture_ask string = "After Start you have 10 seconds to go to the page you want. A beep tells you that the picture was taken.\n\nThe picture shows all of the page, also names and places. Open this app again to see the name of the file."
+var log_name string = "Save log"
+var log_line string = "The unit's own log of events"
+var log_ask string = "Saves the unit's own log to the USB drive. It helps to find faults.\n\nThe log can have phone numbers and names in it."
+var taps_name string = "Record taps"
+var taps_line string = "Touches and pages, 2 minutes"
+var taps_ask string = "Writes down for 2 minutes where you touch the screen and which pages come up. Use the unit as usual. A beep tells you when it is over.\n\nDo not make calls and do not type anything in this time."
+var info_name string = "Unit info"
+var info_line string = "Version, storage, running time"
+var remove_name string = "Remove app"
+var remove_line string = "Takes this app off the unit"
+var remove_ask string = "Takes the app Toolbox off the unit. Nothing else is changed.\n\nThe unit shows a message when it is done. To get the app back, plug the USB drive in again."
+
+# Buttons
+var start_word string = "Start"
+var remove_word string = "Remove"
+var back_word string = "Back"
+var stop_word string = "Stop"
+var stopping_word string = "Stopping"
+var ok_word string = "OK"
+var close_word string = "Close"
+
+# The lines at the bottom of the first page
+var looking_text string = "Looking for the USB drive"
+var ready_text string = "The USB drive is ready"
+var no_drive_text string = "Plug in the USB drive and wait for the beep"
+var parked_text string = "Only for use while parked. Results are saved on the drive."
+
+# Instead of a job
+var plug_title string = "The USB drive is not ready"
+var plug_text string = "Plug in the USB drive with the Toolbox files and wait for the beep. That takes about 20 seconds, and longer right after the start of the truck.\n\nNo beep after two minutes? Turn the truck off and on with the drive plugged in. If that does not help, look at the drive on a PC: it must not be full or locked."
+var park_title string = "Please park first"
+var park_text string = "The Toolbox is only for use while the truck is parked."
+
+# Any job
+var starting_text string = "Starting"
+var no_answer_title string = "No answer"
+var no_answer_text string = "Unplug the USB drive, plug it in again and wait for the beep. Then start again."
+var gone_title string = "The USB drive is gone"
+var gone_text string = "The job has stopped. Plug the USB drive in again, wait for the beep and start again."
+var cut_title string = "The job was cut short"
+var cut_text string = "The program on the USB drive had to start again. Try it once more. The reports are in the folder results on the drive."
+var stopped_title string = "Stopped"
+var cannot_write_title string = "Cannot write to the USB drive"
+var cannot_write_text string = "It may be full, locked or damaged. Look at it on a PC."
+var cannot_start_title string = "A program is missing"
+var cannot_start_text string = "Not all Toolbox files are on the USB drive. Copy them again on a PC."
+var failed_title string = "That did not work"
+var failed_text string = "The report is in the folder results on the drive. The program ended with code "
+var full_title string = "The USB drive is full"
+var saved_text string = "Saved on the drive: results/"
+
+# Full copy
+var copying_text string = "Copying: "
+var checking_text string = "Checking the copy: "
+var copy_begins_text string = "Getting ready. When the unit shows a message, press OK."
+var copy_time_text string = "Time to go: about "
+var copy_minutes_text string = " minutes"
+var copy_to_go_text string = "Still to copy: "
+var copy_compares_text string = "Comparing the copy with the unit once more. This takes about 4 minutes."
+var copy_reads_text string = "Reading the copy back from the drive. This takes about 2 minutes."
+var copy_done_title string = "The copy is complete"
+var copy_done_text string = "It is in the folder copy on the drive. It has private data in it, so keep it to yourself."
+var copy_stopped_text string = "Start Full copy again and it goes on from here."
+var copy_exists_title string = "There is a copy already"
+var copy_exists_text string = "It is complete. For a new copy, rename the folder copy on a PC first."
+var copy_small_title string = "Not enough space on the drive"
+var copy_small_text string = "A full copy needs 5,000 MB. Free on the drive, in MB: "
+var copy_gaps_title string = "The copy has gaps"
+var copy_gaps_text string = "Some parts of the unit could not be read. They are listed in the report.\n\n"
+var copy_full_text string = "Make space on a PC. Then start again and it goes on from here."
+
+# Health check
+var health_works_text string = "Looking at the unit"
+var health_good_title string = "Nothing unusual"
+var health_bad_title string = "Something is unusual"
+var storage_text string = "Storage free: "
+var of_text string = " of "
+var memory_text string = "Memory free: "
+var programs_text string = "Programs running: "
+var slots_text string = "Message slots free: "
+var low_text string = " (low)"
+var unreadable_text string = "Partitions that cannot be read: "
+
+# Check files
+var files_works_text string = "Files checked: "
+var files_good_title string = "All files are as they should be"
+var files_bad_title string = "Not all files are as they should be"
+var files_ok_text string = "Good: "
+var files_changed_text string = "Different or not readable: "
+var files_missing_text string = "Missing: "
+
+# Screenshot
+var picture_wait_text string = "Seconds until the picture: "
+var picture_go_text string = "Go to the page you want now. A beep tells you that the picture was taken."
+var picture_now_text string = "Taking the picture"
+var picture_done_title string = "The picture is saved"
+var picture_stopped_text string = "No picture was taken."
+
+# Save log
+var log_works_text string = "Saving the log"
+var log_done_title string = "The log is saved"
+var log_private_text string = "It can have phone numbers and names in it, so keep it to yourself."
+
+# Record taps
+var taps_works_text string = "Recording. Seconds to go: "
+var taps_go_text string = "Use the unit as usual. A beep tells you when it is over."
+var taps_done_title string = "The recording is saved"
+var taps_count_text string = "Touches: "
+var pages_count_text string = "Pages: "
+
+# Unit info
+var info_works_text string = "Reading"
+var version_text string = "Software version: "
+var running_text string = "Running for: "
+var hours_text string = " h "
+var minutes_text string = " min"
+var drive_free_text string = "Free on the USB drive: "
+
+# Remove app
+var remove_works_title string = "Removing the app"
+var remove_works_text string = "The unit shows a message when it is done. Then unplug the USB drive and turn the truck off and on."
+
+# Colors
+var back_color int = #101010
+var top_color int = #202020
+var button_color int = #383838
+var press_color int = #606060
+var text_color int = #ffffff
+var small_color int = #b8b8b8
+var problem_color int = #ffc24d
+var bar_color int = #c8c8c8
+
+# The numbers of the jobs, as in toolbox.c: 0 stop, 1 full copy, 2 health check, 3 check files,
+# 4 screenshot, 5 save log, 6 record taps, 7 unit info, 8 remove app, 9 the result was read
+var job int = 0
+# The status as it was read last, and its parts
+var status string = ""
+var is_status bool = false
+var beat int = 0
+var request int = 0
+var job_there int = 0
+var state int = 0
+var result int = 0
+var percent int = 0
+var n1 int = 0
+var n2 int = 0
+var n3 int = 0
+var n4 int = 0
+var n5 int = 0
+var n6 int = 0
+var name string = ""
+
+# Is the program there? Its status has a number that counts up every second.
+var is_there bool = false
+var silent int = 0
+var patience int = 8
+var looked int = 0
+
+# Every request gets a new number. asked is the one of the job on the page "work", closed the one of
+# the last result that the owner has seen.
+var counter int = 0
+var asked int = 0
+var closed int = 0
+var waited int = 0
+
+# What the page "work" shows: 0 the request was sent, 1 the job runs, 2 it ended, 3 nobody answered,
+# 4 the drive is gone, 5 the program was started again in the middle of the job
+var step int = 0
+var is_stopping bool = false
+var is_removing bool = false
+var stop_label string = "Stop"
+var title string = ""
+var headline string = ""
+var detail string = ""
+var tone int = 0
+var bar int = -1
+# A button that is not needed is moved out of the screen.
+var outside int = 2000
+var stop_x int = 2000
+var ok_x int = 2000
+var bar_width int = 1
+var bar_front int = 0
+var bar_back int = 0
+var detail_y int = 130
+var question string = ""
+var start_label string = ""
+var bottom_text string = ""
+var bottom_color int = 0
+
+sub look()
+  read status, "status.txt"
+  is_status = false
+  if len(status) == 138
+    is_status = part(status, 0, 6) == "TBOX01" and part(status, 134, 137) == "END"
+  end
+  if is_status
+    if number(part(status, 7, 12)) == beat
+      silent = silent + 1
+    else
+      # The first status after the start can be an old one.
+      is_there = is_there or beat > 0
+      beat = number(part(status, 7, 12))
+      silent = 0
+    end
+    request = number(part(status, 13, 18))
+    job_there = number(part(status, 19, 20))
+    state = number(part(status, 21, 22))
+    result = number(part(status, 23, 25))
+    percent = number(part(status, 26, 29))
+    n1 = number(part(status, 30, 39))
+    n2 = number(part(status, 40, 49))
+    n3 = number(part(status, 50, 59))
+    n4 = number(part(status, 60, 69))
+    n5 = number(part(status, 70, 79))
+    n6 = number(part(status, 80, 89))
+    name = part(status, 93, 93 + number(part(status, 90, 92)))
+  else
+    silent = silent + 3
+  end
+  # Saving the log and the health check take some seconds without a new status.
+  patience = 8
+  if state == 1 and (job_there == 2 or job_there == 5)
+    patience = 40
+  end
+  if silent > patience
+    is_there = false
+    silent = patience
+  end
+end
+
+sub send_request(number_of_job int)
+  if counter == 0
+    random counter, 10000, 89999
+  end
+  counter = counter + 1
+  send counter + "/" + number_of_job
+end
+
+sub set_title()
+  if job == 1
+    title = copy_name
+  end
+  if job == 2
+    title = health_name
+  end
+  if job == 3
+    title = files_name
+  end
+  if job == 4
+    title = picture_name
+  end
+  if job == 5
+    title = log_name
+  end
+  if job == 6
+    title = taps_name
+  end
+  if job == 7
+    title = info_name
+  end
+  if job == 8
+    title = remove_name
+  end
+end
+
+sub start_job()
+  if driving()
+    go parked
+  else
+    call send_request(job)
+    asked = counter
+    waited = 0
+    step = 0
+    is_stopping = false
+    call show_work()
+    go work
+  end
+end
+
+sub set_question()
+  start_label = start_word
+  if job == 1
+    question = copy_ask
+  end
+  if job == 4
+    question = picture_ask
+  end
+  if job == 5
+    question = log_ask
+  end
+  if job == 6
+    question = taps_ask
+  end
+  if job == 8
+    question = remove_ask
+    start_label = remove_word
+  end
+end
+
+# A tap on a tool
+sub choose(tool int, explain bool)
+  job = tool
+  call set_title()
+  call set_question()
+  if not is_there
+    go plug
+  else
+    if explain
+      go ask
+    else
+      call start_job()
+    end
+  end
+end
+
+# A job that runs, or ended while the app was closed, comes up by itself.
+sub follow_running_job()
+  if is_there and is_status and request != closed and state > 0 and job_there > 0
+    job = job_there
+    call set_title()
+    asked = request
+    step = state
+    is_stopping = false
+    call show_work()
+    go work
+  end
+end
+
+# A job can end in these ways: 0 good, 1 stopped, 2 cannot write, 3 program missing, 4 program
+# failed, 5 there is a copy, 6 drive too small, 7 copy with gaps, 8 drive full, 9 unusual
+sub show_problem()
+  tone = problem_color
+  headline = failed_title
+  detail = failed_text + n6 + "."
+  if result == 2
+    headline = cannot_write_title
+    detail = cannot_write_text
+  end
+  if result == 3
+    headline = cannot_start_title
+    detail = cannot_start_text
+  end
+end
+
+sub show_copy()
+  if step == 1
+    bar = percent
+    headline = copying_text + percent + " %"
+    detail = copy_time_text + n2 + copy_minutes_text + "\n" + copy_to_go_text + n1 + " MB"
+    if n3 == 0
+      headline = starting_text
+      detail = copy_begins_text
+    end
+    if n3 == 2
+      headline = checking_text + percent + " %"
+      detail = copy_compares_text
+    end
+    if n3 == 3
+      headline = checking_text + percent + " %"
+      detail = copy_reads_text
+    end
+  else
+    if result == 0
+      headline = copy_done_title
+      detail = copy_done_text
+    end
+    if result == 1
+      detail = copy_stopped_text
+    end
+    if result == 5
+      headline = copy_exists_title
+      detail = copy_exists_text
+    end
+    if result == 6
+      tone = problem_color
+      headline = copy_small_title
+      detail = copy_small_text + n1
+    end
+    if result == 7
+      tone = problem_color
+      headline = copy_gaps_title
+      detail = copy_gaps_text + saved_text + name
+    end
+    if result == 8
+      tone = problem_color
+      headline = full_title
+      detail = copy_full_text
+    end
+  end
+end
+
+sub show_health()
+  headline = health_works_text
+  if step == 2 and (result == 0 or result == 9)
+    headline = health_good_title
+    detail = storage_text + n1 + of_text + n2 + " MB\n" + memory_text + n3 + " MB"
+    if n3 < 50
+      detail = detail + low_text
+    end
+    detail = detail + "\n" + programs_text + n4 + "\n" + slots_text + n5 + of_text + "1024"
+    if n5 < 900
+      detail = detail + low_text
+    end
+    if n6 > 0
+      detail = detail + "\n" + unreadable_text + n6
+    end
+    detail = detail + "\n" + saved_text + name
+  end
+  if step == 2 and result == 9
+    tone = problem_color
+    headline = health_bad_title
+  end
+end
+
+sub show_files()
+  if step == 1
+    bar = percent
+    headline = files_works_text + (n2 + n3 + n4) + of_text + n1
+  else
+    if result == 0
+      headline = files_good_title
+      if n3 + n4 > 0
+        tone = problem_color
+        headline = files_bad_title
+      end
+    end
+  end
+  if step == 1 or result == 0
+    detail = files_ok_text + n2 + "\n" + files_changed_text + n3 + "\n" + files_missing_text + n4
+  end
+  if step == 2 and result == 0
+    detail = detail + "\n\n" + saved_text + name
+  end
+end
+
+sub show_picture()
+  if step == 1
+    bar = percent
+    headline = picture_wait_text + n1
+    detail = picture_go_text
+    if n1 == 0
+      headline = picture_now_text
+      detail = ""
+    end
+  else
+    if result == 0
+      headline = picture_done_title
+      detail = saved_text + name
+    end
+    if result == 1
+      detail = picture_stopped_text
+    end
+  end
+end
+
+sub show_log()
+  headline = log_works_text
+  if step == 2 and result == 0
+    headline = log_done_title
+    detail = saved_text + name + "\n\n" + log_private_text
+  end
+end
+
+sub show_taps()
+  if step == 1
+    bar = percent
+    headline = taps_works_text + n1
+    detail = taps_count_text + n2 + "\n" + pages_count_text + n3 + "\n\n" + taps_go_text
+  end
+  if step == 2 and result == 0
+    headline = taps_done_title
+    detail = taps_count_text + n2 + "\n" + pages_count_text + n3 + "\n\n" + saved_text + name
+  end
+end
+
+sub show_info()
+  headline = info_works_text
+  if step == 2 and result == 0
+    headline = version_text + name
+    detail = storage_text + n1 + of_text + n2 + " MB\n" + running_text
+    if n3 >= 60
+      detail = detail + n3 / 60 + hours_text
+    end
+    detail = detail + n3 % 60 + minutes_text + "\n" + drive_free_text + n4 + " MB"
+  end
+end
+
+# What the page "work" shows while a job runs or when it ended
+sub show_job()
+  if result == 1 and step == 2
+    tone = problem_color
+    headline = stopped_title
+  end
+  if job == 1
+    call show_copy()
+  end
+  if job == 2
+    call show_health()
+  end
+  if job == 3
+    call show_files()
+  end
+  if job == 4
+    call show_picture()
+  end
+  if job == 5
+    call show_log()
+  end
+  if job == 6
+    call show_taps()
+  end
+  if job == 7
+    call show_info()
+  end
+  # The first status with a job comes before the job begins.
+  if step == 1 and percent == 0 and n1 == 0
+    headline = starting_text
+  end
+end
+
+sub show_work()
+  tone = text_color
+  bar = -1
+  headline = starting_text
+  detail = ""
+  if step == 2 and result > 1 and result < 5
+    call show_problem()
+  else
+    if step == 1 or step == 2
+      call show_job()
+    end
+  end
+  if step > 2
+    tone = problem_color
+  end
+  if step == 3
+    headline = no_answer_title
+    detail = no_answer_text
+  end
+  if step == 4
+    headline = gone_title
+    detail = gone_text
+  end
+  if step == 5
+    headline = cut_title
+    detail = cut_text
+  end
+  # The status goes away together with the app, and the unit itself shows how it ended.
+  is_removing = job == 8 and (step < 2 or step == 2 and result == 0 or step > 2 and not is_status)
+  if is_removing
+    tone = text_color
+    headline = remove_works_title
+    detail = remove_works_text
+  end
+  # Never 0: the player writes a line into the unit's log for every box without a width.
+  bar_back = back_color
+  bar_front = back_color
+  bar_width = 1
+  detail_y = 130
+  if bar >= 0
+    detail_y = 164
+    bar_back = button_color
+    bar_front = bar_color
+    bar_width = max(752 * min(bar, 100) / 100, 1)
+  end
+  stop_label = stop_word
+  if is_stopping
+    stop_label = stopping_word
+  end
+  stop_x = outside
+  if step == 1 and (job == 1 or job == 3 or job == 4 or job == 6)
+    # Not where Start was, for owners who tap twice
+    stop_x = 408
+  end
+  ok_x = outside
+  if step > 1 and not is_removing
+    ok_x = 24
+  end
+end
+
+# Every second on the page "work"
+sub go_on()
+  call look()
+  if step == 0 or step == 3
+    waited = waited + 1
+    if is_status and request == asked and state > 0
+      step = state
+    else
+      if step == 0 and is_status and state == 1
+        # Another job runs, so this one was not taken.
+        job = job_there
+        call set_title()
+        asked = request
+        step = 1
+      else
+        if waited == 2 or waited == 4 or waited == 6
+          send asked + "/" + job
+        end
+        if waited > 9
+          step = 3
+        end
+      end
+    end
+  end
+  # The program can come back after a fault, or the owner plugs the drive in again.
+  if step == 1 or step == 4
+    if is_status and request == asked
+      step = max(state, 1)
+    end
+    if is_status and request != asked
+      step = 5
+    end
+    if not is_there
+      step = 4
+    end
+  end
+  if is_stopping and step == 1 and waited % 5 == 0
+    # The first request to stop can have been missed.
+    send counter + "/0"
+  end
+  if step == 1
+    waited = waited + 1
+  end
+  call show_work()
+end
+
+sub stop_job()
+  if not is_stopping
+    is_stopping = true
+    waited = 0
+    call send_request(0)
+    call show_work()
+  end
+end
+
+sub leave_job()
+  if step == 2
+    closed = asked
+    call send_request(9)
+  end
+  go main
+end
+
+# The lowest lines of the first page
+sub show_bottom()
+  bottom_text = no_drive_text
+  bottom_color = problem_color
+  if looked < 4
+    bottom_text = looking_text
+    bottom_color = text_color
+  end
+  if is_there
+    bottom_text = ready_text
+    bottom_color = text_color
+  end
+end
+
+page main
+  box 0, 0, 800, 480 fill back_color
+  box 0, 0, 800, 50 fill top_color
+  text 24, 4, app_name size large
+
+  button 8, 58, 386, 82, "" fill button_color press press_color
+    call choose(1, true)
+  end
+  text 24, 66, copy_name
+  text 24, 102, copy_line size small color small_color
+
+  button 406, 58, 386, 82, "" fill button_color press press_color
+    call choose(2, false)
+  end
+  text 422, 66, health_name
+  text 422, 102, health_line size small color small_color
+
+  button 8, 146, 386, 82, "" fill button_color press press_color
+    call choose(3, false)
+  end
+  text 24, 154, files_name
+  text 24, 190, files_line size small color small_color
+
+  button 406, 146, 386, 82, "" fill button_color press press_color
+    call choose(4, true)
+  end
+  text 422, 154, picture_name
+  text 422, 190, picture_line size small color small_color
+
+  button 8, 234, 386, 82, "" fill button_color press press_color
+    call choose(5, true)
+  end
+  text 24, 242, log_name
+  text 24, 278, log_line size small color small_color
+
+  button 406, 234, 386, 82, "" fill button_color press press_color
+    call choose(6, true)
+  end
+  text 422, 242, taps_name
+  text 422, 278, taps_line size small color small_color
+
+  button 8, 322, 386, 82, "" fill button_color press press_color
+    call choose(7, false)
+  end
+  text 24, 330, info_name
+  text 24, 366, info_line size small color small_color
+
+  button 406, 322, 386, 82, "" fill button_color press press_color
+    call choose(8, true)
+  end
+  text 422, 330, remove_name
+  text 422, 366, remove_line size small color small_color
+
+  text 24, 411, bottom_text color bottom_color
+  text 24, 446, parked_text size small color small_color
+  button 690, 6, 100, 38, close_word size small fill button_color press press_color
+    close
+  end
+  enter
+    call show_bottom()
+  end
+  every 1000
+    looked = min(looked + 1, 9)
+    call look()
+    call show_bottom()
+    if driving()
+      go parked
+    else
+      call follow_running_job()
+    end
+  end
+end
+
+page ask
+  box 0, 0, 800, 480 fill back_color
+  box 0, 0, 800, 50 fill top_color
+  text 24, 4, title size large
+  para 24, 72, 752, 300, question
+  button 24, 390, 368, 76, start_label size large fill button_color press press_color
+    call start_job()
+  end
+  button 408, 390, 368, 76, back_word size large fill button_color press press_color
+    go main
+  end
+  button 690, 6, 100, 38, close_word size small fill button_color press press_color
+    close
+  end
+  every 1000
+    call look()
+    if driving()
+      go parked
+    else
+      if not is_there
+        go plug
+      end
+    end
+  end
+end
+
+page work
+  box 0, 0, 800, 480 fill back_color
+  box 0, 0, 800, 50 fill top_color
+  text 24, 4, title size large
+  text 24, 72, headline size large color tone
+  box 24, 130, 752, 14 fill bar_back
+  box 24, 130, bar_width, 14 fill bar_front
+  para 24, detail_y, 752, 250, detail
+  button stop_x, 390, 368, 76, stop_label size large fill button_color press press_color
+    call stop_job()
+  end
+  button ok_x, 390, 368, 76, ok_word size large fill button_color press press_color
+    call leave_job()
+  end
+  button 690, 6, 100, 38, close_word size small fill button_color press press_color
+    close
+  end
+  every 1000
+    call go_on()
+    if driving()
+      go parked
+    end
+  end
+end
+
+page plug
+  box 0, 0, 800, 480 fill back_color
+  box 0, 0, 800, 50 fill top_color
+  text 24, 4, title size large
+  text 24, 72, plug_title size large color problem_color
+  para 24, 130, 752, 250, plug_text
+  button 408, 390, 368, 76, back_word size large fill button_color press press_color
+    go main
+  end
+  button 690, 6, 100, 38, close_word size small fill button_color press press_color
+    close
+  end
+  every 1000
+    call look()
+    if driving()
+      go parked
+    else
+      if is_there
+        go main
+      end
+    end
+  end
+end
+
+# Nothing to tap here. A job that runs goes on, and the page "main" finds it again.
+page parked
+  box 0, 0, 800, 480 fill back_color
+  box 0, 0, 800, 50 fill top_color
+  text 24, 4, app_name size large
+  text 24, 72, park_title size large color problem_color
+  para 24, 130, 752, 250, park_text
+  every 1000
+    call look()
+    if not driving()
+      go main
+    end
+  end
+end
+
+on open
+  beat = 0
+  silent = 0
+  is_there = false
+  looked = 0
+  if driving()
+    go parked
+  else
+    go main
+  end
+end

@@ -1,0 +1,106 @@
+app "All parts"
+// Uses every part of the language at least once.
+
+var n int = 5
+var name string = "A \"b\" \\ c"
+var isOn bool = false
+var r int = 0
+var t0 int = 0
+var note string = ""
+
+sub add(k int, what string)
+  n = n + k
+  name = what + ":" + n
+  log "add " + k + " " + what
+end
+
+sub twice(k int)
+  call add(k, "x")
+  call add(k, "y")
+end
+
+page one
+  box 0, 0, 800, 480 fill #000020 line #ffffffff
+  box 5, 5, 200, 60 fill #80ff0000 clip
+  text 10, 10, name size normal color #ffffff back #ff404040
+  text 10 + n, 60, "n=" + n + " r=" + r + " on=" + isOn
+  para 300, 10, 400, 90, "Line one\nLine two: " + part("Tacoma", 0, 3) + " " + len("four") + " " + max(n, 7) + " " + min(n, 7) + " " + number("12") size small color #a0ffa0
+  image 620, 380, 160, 80, "truck.png"
+  image 520, 380, 80, 60, "truck.png", 0, 20
+  button 10, 120, 200, 80, "Sub"
+    call twice(2)
+  end
+  button 220, 120, 200, 80, "If " + n size small fill #ff800000 + 256 * 40 color #ffff00
+    if n > 10 and not isOn or n == 9
+      isOn = true
+      log "yes"
+    else
+      if name == "none" or n % 2 != 0
+        log "odd"
+      else
+        log "no"
+      end
+      n = -n / 2 - (3 - 1) * 2
+    end
+  end
+  touch 430, 120, 200, 80
+    random r, 1, 6
+    log "random " + r
+  end
+  button 10, 220, 200, 80, "Two"
+    if not driving()
+      beep 2
+    end
+    log "driving " + driving()
+    go two
+  end
+  button 220, 220, 200, 80, "Close"
+    close
+  end
+  button 430, 220, 200, 80, "Message"
+    message "Hello from the app"
+  end
+  button 10, 310, 200, 60, "Read" fill #203040 press #405060
+    read note, "note.txt"
+    log "note is " + note
+    send "1/" + n
+  end
+  after 500
+    log "after " + (time() - t0)
+  end
+  enter
+    t0 = time()
+    log "enter one"
+  end
+end
+
+page two
+  text 10, 10, "Two"
+  enter
+    log "enter two"
+  end
+  every 200
+    n = n + 1
+    log "tick " + n + " " + (time() - t0)
+    if n >= 20
+      n = 0
+      go one
+    end
+  end
+  every 700
+    log "slow tick"
+    refresh
+  end
+  touch 0, 200, 800, 280
+    go one
+  end
+end
+
+on open
+  log "open"
+  go one
+end
+
+on event
+  log "event " + event + " " + a + " " + b + " " + info
+end

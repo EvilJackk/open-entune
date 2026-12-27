@@ -1,0 +1,50 @@
+app "Hello Tacoma"
+# The first custom app. Page "main" counts taps and has a button that closes the app (back to the
+# Apps page). Page "second" counts the seconds while it is open.
+
+var count int = 0
+var seconds int = 0
+var last string = "nothing yet"
+
+page main
+  box 0, 0, 800, 480 fill #101820
+  box 0, 0, 800, 70 fill #c8102e
+  text 24, 16, "Hello Tacoma" size large
+  text 40, 100, "Count: " + count size large color #ffd000
+  text 40, 150, "Last: " + last size small color #a0a0a0
+  button 40, 210, 340, 100, "Count up"
+    count = count + 1
+    last = "button"
+    log "count " + count
+  end
+  button 420, 210, 340, 100, "Set to 0" fill #505860
+    count = 0
+    last = "zero"
+  end
+  button 40, 340, 340, 100, "Second page" fill #207040
+    go second
+  end
+  button 420, 340, 340, 100, "Close" fill #802020
+    last = "closed"
+    close
+  end
+end
+
+page second
+  box 0, 0, 800, 480 fill #102018
+  box 0, 0, 800, 70 fill #207040
+  text 24, 16, "Second page" size large
+  para 40, 100, 720, 110, "This page counts the seconds while it is open. The counter of page 1 stands at " + count + "."
+  text 40, 220, "Seconds: " + seconds size large color #ffd000
+  every 1000
+    seconds = seconds + 1
+  end
+  button 40, 340, 720, 100, "Back"
+    last = "back after " + seconds + " s"
+    go main
+  end
+end
+
+on open
+  last = "opened by the icon"
+end

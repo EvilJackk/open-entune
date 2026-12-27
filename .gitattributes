@@ -1,0 +1,8 @@
+# Scripts that run on the unit must keep Unix line ends.
+*        text=auto eol=lf
+*.sh     text eol=lf
+*.bat    text eol=crlf
+*.png    binary
+*.gif    binary
+*.bmp    binary
+*.ujbc   binary
